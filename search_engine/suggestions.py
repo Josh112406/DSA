@@ -23,7 +23,7 @@ class Trie:
             node = node.children[char]
 
         results = []
-        self.collect_words(node, prefix, results)
+        self._collect_words(node, prefix, results)
         results.sort(key=lambda x: x[1], reverse=True) #sort by frequency
         return [word for word, freq in results[:limit]]
     
@@ -54,7 +54,7 @@ def levenshtein_distance(a: str, b: str) -> int:
 
     return dp[m][n]
 
-def autocorrect_word(word: str, word_freq: dict[str, int], max_distance: ont = 2) -> tuple[str, int]:
+def autocorrect_word(word: str, word_freq: dict[str, int], max_distance: int = 2) -> tuple[str, int]:
     #finds the closest word
     word = word.lower()
     best_word = word
@@ -68,7 +68,7 @@ def autocorrect_word(word: str, word_freq: dict[str, int], max_distance: ont = 2
 
     return best_word, best_distance
 
-def autocorrect_query(query: str, word_freq: dict [str, int]) -> tuple[str, bool]:
+def autocorrect_query(query: str, word_freq: dict[str, int]) -> tuple[str, bool]:
     query = query.lower()
     if query in word_freq:
         return query, False #no correction needed
@@ -78,9 +78,9 @@ def autocorrect_query(query: str, word_freq: dict [str, int]) -> tuple[str, bool
     if distance <= 2:
         return corrected, True #correction made
     else:
-        return query, False #no suitable correction found)
+        return query, False #no suitable correction found
 
-class Suggestion:
+class Suggestions:
     def __init__(self, word_freq: dict[str, int]):
         self.word_freq = word_freq
         self.trie = Trie()
