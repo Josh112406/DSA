@@ -14,3 +14,17 @@ class Trie:
                 node.children[char] = TrieNode()
             node = node.children[char]
         node.freq = freq
+
+    def autocomplete(self, prefix: str, limit: int = 6) -> list[str]:
+        node = self.root
+        for char in prefix:
+            if char not in node.children:
+                return [] #prefix not found
+            node = node.children[char]
+
+        results = []
+        self.collect_words(node, prefix, results)
+        results.sort(key=lambda x: x[1], reverse=True) #sort by frequency
+        return [word for word, freq in results[:limit]]
+    
+    
