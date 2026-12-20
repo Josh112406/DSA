@@ -33,3 +33,16 @@ class Trie:
         for char, child_node in node.children.items():
             self._collect_words(child_node, prefix + char, results)
 
+def autocorrect_word(word: str, word_freq: dict[str, int], max_distance: ont = 2) -> tuple[str, int]:
+    #finds the closest word
+    word = word.lower()
+    best_word = word
+    best_distance =  max_distance + 1
+
+    for candidate in word_freq:
+        distance = levenshtein_distance(word, candidate)
+        if distance < best_distance:
+            best_distance = distance
+            best_word = candidate
+
+    return best_word, best_distance
