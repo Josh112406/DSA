@@ -79,3 +79,11 @@ def autocorrect_query(query: str, word_freq: dict [str, int]) -> tuple[str, bool
         return corrected, True #correction made
     else:
         return query, False #no suitable correction found)
+
+class Suggestion:
+    def __init__(self, word_freq: dict[str, int]):
+        self.word_freq = word_freq
+        self.trie = Trie()
+        for word, freq in word_freq.items():
+            self.trie.insert(word, freq)
+            
