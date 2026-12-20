@@ -86,4 +86,9 @@ class Suggestion:
         self.trie = Trie()
         for word, freq in word_freq.items():
             self.trie.insert(word, freq)
-            
+
+    def autocomplete(self, prefix: str, limit: int = 6) -> list[str]: #autocomplete suggestions
+        return self.trie.autocomplete(prefix.lower(), limit)
+
+    def autocorrect_query(self, query: str) -> tuple[str, bool]:
+        return autocorrect_query(query, self.word_freq)
