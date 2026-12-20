@@ -27,4 +27,9 @@ class Trie:
         results.sort(key=lambda x: x[1], reverse=True) #sort by frequency
         return [word for word, freq in results[:limit]]
     
-    
+    def _collect_words(self, node: TrieNode, prefix: str, results: list): #gathers all the complete words
+        if node.freq > 0:
+            results.append((prefix, node.freq))
+        for char, child_node in node.children.items():
+            self._collect_words(child_node, prefix + char, results)
+
