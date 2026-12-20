@@ -46,3 +46,15 @@ def autocorrect_word(word: str, word_freq: dict[str, int], max_distance: ont = 2
             best_word = candidate
 
     return best_word, best_distance
+
+def autocorrect_query(query: str, word_freq: dict [str, int]) -> tuple[str, bool]:
+    query = query.lower()
+    if query in word_freq:
+        return query, False #no correction needed
+
+    corrected, distance = autocorrect_word(query, word_freq, max_distance=2)
+    
+    if distance <= 2:
+        return corrected, True #correction made
+    else:
+        return query, False #no suitable correction found)
