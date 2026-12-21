@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 import sys
 from pathlib import Path
 from typing import Protocol
@@ -248,10 +249,11 @@ class SearchWorkspaceWidget(QSplitter):
         corr_row = QHBoxLayout(self.correction_bar)
         corr_row.setContentsMargins(6, 3, 6, 3)
         self.correction_label = QLabel(self.correction_bar)
-        self.apply_correction_btn = QPushButton("Apply", self.correction_bar)
+        self.correction_label.setTextInteractionFlags(
+            Qt.LinksAccessibleByMouse | Qt.LinksAccessibleByKeyboard
+        )
         corr_row.addWidget(self.correction_label)
         corr_row.addStretch()
-        corr_row.addWidget(self.apply_correction_btn)
         layout.addWidget(self.correction_bar)
 
         self.results_table = QTableWidget(0, 3, pane)
@@ -318,7 +320,10 @@ class SearchWorkspaceWidget(QSplitter):
 
     def show_correction(self, suggestion: str | None) -> None:
         if suggestion:
-            self.correction_label.setText(f"Did you mean: <b>{suggestion}</b>?")
+            escaped = html.escape(suggestion)
+            self.correction_label.setText(
+                f'Did you mean: <a href="apply" style="color: #0057b8; font-weight: bold;">{escaped}</a>?'
+            )
         self.correction_bar.setVisible(bool(suggestion))
 
 
@@ -358,7 +363,7 @@ class SearchEngineWindow(QMainWindow):
         ws = self._workspace
         ws.search_button.clicked.connect(self.run_search)
         ws.search_input.returnPressed.connect(self.run_search)
-        ws.apply_correction_btn.clicked.connect(self.apply_autocorrect)
+        ws.correction_label.linkActivated.connect(lambda _: self.apply_autocorrect())
         ws.results_table.itemSelectionChanged.connect(self.on_row_selected)
         ws.results_table.cellDoubleClicked.connect(lambda *_: self.open_full_document())
         ws.view_full_button.clicked.connect(self.open_full_document)
