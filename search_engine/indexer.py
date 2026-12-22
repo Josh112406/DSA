@@ -7,14 +7,14 @@ def tokenize(text: str) -> list[str]:
 
 def load_and_index(docs_dir: Path):
     docs_dir = Path(docs_dir)
-    docs_list = [str(p) for p in docs_dir.iterdir() if p.is_file()]
+    docs_list = [p for p in docs_dir.iterdir() if p.is_file()]
     documents = {}
     word_freq = {}
     inverted_idx = {}
     total_words = 0        
     
     for path in docs_list:
-        name = path.split('\\')[-1]
+        name = path.name
         with open(path, 'r', encoding='utf-8') as file:
             title = file.readline().strip()
             description = file.read().strip()
