@@ -18,6 +18,9 @@ DSA/
 │   ├── indexer.py              # Dev A: tokenization, indexing, TF-IDF search
 │   ├── suggestions.py          # Dev B: Trie autocomplete + Levenshtein autocorrect
 │   └── search_engine.py        # Shared facade joining Dev A + Dev B
+├── tests/
+│   ├── __init__.py
+│   └── test_search_engine.py   # Standard test suite (unittest)
 └── ui/
     ├── __init__.py
     ├── controller.py           # UI/backend adapter (SearchController)
@@ -62,13 +65,13 @@ From the project root:
 python main.py
 ```
 
-### Run a Quick Sanity Check
+### Run the Standard Tests
 
 ```bash
-python search_engine/search_engine.py
+python -m unittest discover -s tests -v
 ```
 
-This prints sample autocomplete and autocorrect results to verify the integration.
+This runs the standard search, autocomplete, and autocorrect verification tests against `dataset/docs/`.
 
 ## Test Cases
 
@@ -84,7 +87,7 @@ See `dataset/STANDARD_TEST_CASES.md` for required verification cases:
 |--------|------|---------------|
 | Quibal, Jehoshua | Indexing and Ranking Lead | Dataset loading, Inverted Index, TF-IDF scoring |
 | Mariano, Rovell James | Autocomplete and Autocorrect Lead | Trie prefix tree, Levenshtein DP spellchecker |
-| Agas, Luisa Janine | Integration and GUI | Tkinter interface, live dropdown, “Did you mean?” banner, document viewer |
+| Agas, Luisa Janine | Integration and GUI | PyQt5 interface, live dropdown, “Did you mean?” banner, document viewer |
 | Mabansag, Eugene | Documentation and Testing Lead | Standard test suite (`test_search_engine.py`), verification, documentation paper |
 | Rivera, Kim Russel | Integration and QA | End-to-end integration, edge-case testing, repository packaging |
 
